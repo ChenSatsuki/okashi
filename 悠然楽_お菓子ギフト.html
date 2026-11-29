@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>悠然楽 お菓子ギフト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 手土産に添える小さな栞。やさしく、丁寧に。
+   IDEA: 和菓子屋の「お品書き」と、一品ずつ包む掛け紙。
+   PICTURE: 各お菓子をかたどった焼き印入りの丸いお菓子の絵。
+   COLOUR and TYPE: お菓子ごとの色（茶葉の緑・ジャスミンの白・金木犀の橙・苺の紅・芋の紫・桃の薄紅）。Zen Old Mincho＋Zen Kaku Gothic New。
+   LAYOUT: 表紙＝6品の一覧。各ページ＝上に絵と名前、下に原材料・アレルゲン。 */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17140f);--paper:light-dark(#fffdf8,#221e17);--ink:light-dark(#2a241b,#efe7d8);--sub:light-dark(#6d6253,#b9ad99);--line:light-dark(#e4dac8,#3a3328);
+--c:#8a6d3b;--c2:light-dark(#f1e6cf,#2b2416);--cd:light-dark(#6b5228,#e2c48c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;transition:background .4s}
+h1,h2,h3,.min{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,18px)}
+/* themes */
+body[data-s=longjing]{--c:#5b7a2e;--c2:light-dark(#e6edd3,#1f2814);--cd:light-dark(#3f5a1c,#b9d48a);--bg:light-dark(#f2f5e8,#12160c)}
+body[data-s=jasmine]{--c:#7f9a72;--c2:light-dark(#f3f3ea,#20241d);--cd:light-dark(#4e6545,#cfe0c3);--bg:light-dark(#fbfbf5,#121410)}
+body[data-s=osmanthus]{--c:#d68a1c;--c2:light-dark(#fbebcd,#2c200d);--cd:light-dark(#9a5d0b,#f4c46e);--bg:light-dark(#fdf5e4,#18120a)}
+body[data-s=strawberry]{--c:#c9344c;--c2:light-dark(#fbe0e3,#2c1418);--cd:light-dark(#9c1f35,#f39aa8);--bg:light-dark(#fdf2f2,#180d0f)}
+body[data-s=taro]{--c:#7a5aa6;--c2:light-dark(#ebe3f5,#221a2e);--cd:light-dark(#563a80,#cdb6ee);--bg:light-dark(#f6f2fb,#120e18)}
+body[data-s=peach]{--c:#e07a7a;--c2:light-dark(#fde5df,#2c1916);--cd:light-dark(#b0484d,#f7b2a8);--bg:light-dark(#fff4f0,#180f0d)}
+/* cover */
+.cover{padding:clamp(36px,7vw,72px) 0 24px;text-align:center}
+.cover .kicker{color:var(--sub);font-size:14px;margin:0}
+.cover h1{font-size:clamp(34px,7vw,52px);line-height:1.1;margin:.2em 0 .25em;font-weight:900;text-wrap:balance}
+.cover p{margin:0 auto;max-width:34em;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;padding:28px 0 40px}
+.card{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:96px;transition:transform .2s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);outline:2px solid var(--k);outline-offset:2px}
+.card svg{flex:none;width:68px;height:68px}
+.card b{display:block;font-family:"Zen Old Mincho",serif;font-size:18px;line-height:1.35}
+.card small{color:var(--sub);font-size:13px;line-height:1.5;display:block}
+/* detail */
+.hero{background:var(--c2);padding:clamp(24px,5vw,48px) 0 clamp(28px,5vw,44px);transition:background .4s}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,4vw,40px);align-items:center}
+.pic svg{width:100%;max-width:300px;display:block;margin:0 auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.14))}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:var(--cd);text-decoration:none;margin-bottom:6px}
+.back:focus-visible{outline:2px solid var(--c);border-radius:8px}
+.cn{font-size:14px;color:var(--sub);margin:0}
+.hero h2{font-size:clamp(30px,5.6vw,46px);line-height:1.12;margin:.15em 0 .3em;color:var(--cd);font-weight:900;text-wrap:balance}
+.hero h2 rt{font-size:.32em;font-weight:500;font-family:"Zen Kaku Gothic New",sans-serif}
+.lead{font-size:17px;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;white-space:nowrap}
+.sec{padding:28px 0 4px}
+.sec h3{font-size:22px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.sec h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.ing{margin:0;padding:0;list-style:none}
+.ing li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.ing li:last-child{border:0}
+.ing .sub{display:block;color:var(--sub);font-size:14px;padding-left:1em}
+.alg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.alg li{background:var(--c2);color:var(--cd);border:1.5px solid var(--c);border-radius:10px;padding:4px 14px;font-weight:700;font-size:15px}
+.best{display:inline-flex;gap:8px;align-items:center;margin:14px 0 0;padding:6px 14px;border-radius:10px;background:var(--paper);border:1.5px solid var(--c);color:var(--cd);font-weight:700;font-size:15px}
+.note{font-size:14px;color:var(--sub);margin:6px 0 0}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:30px 0 44px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);text-decoration:none;font-size:15px}
+.nav a:focus-visible{outline:2px solid var(--c)}
+footer{color:var(--sub);font-size:13px;padding:0 0 36px}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.card,body,.hero{transition:none}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.pic svg{max-width:200px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+{
+const S=[
+{id:'longjing',cn:'满春・龙井茶饼',ja:'満春',jaR:'まんしゅん',name:'龍井茶のお菓子',
+ lead:'中国・杭州の銘茶「龍井（ロンジン）茶」を練り込んだ、緑茶風味の焼き菓子。中は白あん＆クリームチーズ、クランベリー入り。',
+ tags:['30g × 1個','緑茶','白あん','チーズ'],c:'#7c9a43',c2:'#a9c46c',dot:'#f4f1e2',mark:'leaf',
+ ing:[['小麦粉'],['白いんげん豆あん','マルチトールシロップ、白いんげん豆、水'],['バター'],['ドライクランベリー'],['クリームチーズ'],['クリームチーズ風味ソース','複合調味料、ソルビン酸カリウム'],['水'],['上白糖'],['ラード'],['龍井茶パウダー（1.3%以上）'],['抹茶パウダー'],['大豆油'],['クチナシ粉末'],['クエン酸'],['香料','クチナシ青色素、コチニール色素、クチナシ黄色素']],
+ alg:['小麦','乳','大豆'],kcal:403},
+{id:'jasmine',cn:'轻轻・茉莉茶饼',ja:'軽軽',jaR:'けいけい',name:'ジャスミン茶のお菓子',
+ lead:'ジャスミンの花とジャスミン茶の香りをとじこめた、やさしい味わいの焼き菓子。中はジャスミン風味のあんとクリームチーズ。',
+ tags:['30g × 1個','ジャスミン','花の香り','チーズ'],c:'#eae8d8',c2:'#b5c9a6',dot:'#ffffff',mark:'jasmine',
+ ing:[['小麦粉'],['ジャスミンあん','白いんげん豆、白砂糖、チーズ、ジャスミン花あん（2.5%以上）、植物油、トレハロース、甘味料（ソルビトールシロップ、マルチトールシロップ）、水、食塩、ソルビン酸カリウム、香料'],['バター'],['クリームチーズ'],['クリームチーズ風味ソース','複合調味料、ソルビン酸カリウム'],['上白糖'],['水'],['雪苺娘（求肥でクリームを包んだ菓子）'],['ジャスミン茶パウダー（0.9%以上）'],['ジャスミンの花（0.08%以上）'],['グリセリン'],['ソルビトールシロップ'],['生クリーム'],['大豆油']],
+ alg:['小麦','乳','大豆'],kcal:456},
+{id:'osmanthus',cn:'风华・桂花茶饼',ja:'風華',jaR:'ふうか',name:'金木犀（キンモクセイ）のお菓子',
+ lead:'秋の花・金木犀を使った、甘く華やかな香りの焼き菓子。中は緑豆あんと冬瓜あん、クリームチーズ。',
+ tags:['30g × 1個','金木犀','緑豆あん','チーズ'],c:'#e7a33a',c2:'#f6cf7c',dot:'#fff4d6',mark:'osmanthus',
+ ing:[['小麦粉'],['緑豆あん','白砂糖、皮むき緑豆、白いんげん豆、植物油、水、麦芽糖粉末、食塩'],['バター'],['冬瓜あん','ソルビン酸カリウム'],['クリームチーズ'],['クリームチーズ風味ソース','複合調味料、ソルビン酸カリウム'],['水'],['上白糖'],['生クリーム'],['乾燥金木犀（0.2%以上）'],['食塩'],['大豆油'],['ナパージュ（つや出し）','水、白砂糖、ブドウ糖シロップ、ペクチン、クエン酸、ソルビン酸カリウム'],['氷砂糖パウダー'],['マルチトール'],['増粘剤','ペクチン、ピロリン酸二水素二ナトリウム、リン酸三カルシウム、白砂糖'],['β-カロテン'],['飾り用あん','麦芽糖シロップ、果糖ブドウ糖液糖、クエン酸、ミカン色素'],['飾り用あん','麦芽糖シロップ、果糖ブドウ糖液糖、クエン酸、クチナシ黄色素、クチナシ青色素']],
+ alg:['小麦','乳','大豆'],kcal:447},
+{id:'strawberry',cn:'草莓芝士酥',ja:'',jaR:'',name:'いちごチーズパイ',
+ lead:'サクサクのパイ生地に、ドライいちご・いちごジャム・たっぷりのクリームチーズを包んだお菓子。',
+ tags:['50g × 1個','いちご','チーズ','パイ'],c:'#e0546a',c2:'#f49aa6',dot:'#fff0f2',mark:'berry',
+ ing:[['小麦粉'],['白いんげん豆あん'],['バター'],['クリームチーズ（14%以上）'],['ドライいちご（5%以上）'],['水'],['白砂糖'],['いちごジャム','いちご（1.5%以上）、ソルビン酸カリウム、コチニール色素'],['植物油'],['香料'],['ビートレッド（色素）'],['食塩']],
+ alg:['小麦','乳'],kcal:402},
+{id:'taro',cn:'梅香来・芝士酥',ja:'梅香来',jaR:'うめかおる',name:'紫いも＆チーズのパイ',
+ lead:'クリームチーズを23%以上使った濃厚なチーズパイ。タロイモ（里芋の仲間）と紫いものあんに、スモモの砂糖漬けがアクセント。',
+ tags:['50g × 1個','チーズ','タロイモ・紫いも','パイ'],c:'#8d6bbd',c2:'#c3a8e6',dot:'#f5effc',mark:'plum',
+ ing:[['小麦粉'],['クリームチーズ（23%以上）'],['バター'],['マルチトール粉末'],['タロイモあん','タロイモ、トレハロース、緑豆あん、植物油、バター、タロイモペースト用ミックス粉（トレハロース、モノ・ジグリセリド）、紫いもパウダー、ソルビン酸カリウム、ナイシン（保存料）、香料'],['水'],['スモモの砂糖漬け','安息香酸、ソルビン酸カリウム、ピロ亜硫酸ナトリウム'],['チェダーチーズ風味ソース','複合調味料、ソルビン酸カリウム、黄色4号、黄色5号'],['粉糖'],['トレハロース'],['粉乳'],['練乳'],['加工デンプン（ヒドロキシプロピル化リン酸架橋デンプン）'],['食塩'],['植物油'],['香料']],
+ alg:['小麦','乳'],kcal:412},
+{id:'peach',cn:'灼灼・桃花酥',ja:'灼灼',jaR:'しゃくしゃく',name:'桃の花のかたちのパイ',
+ lead:'桃の花をかたどった、甘酸っぱいサンザシ（山査子）あん入りのパイ。白ごまをのせて焼き上げています。',
+ tags:['40g × 1個','サンザシあん','甘酸っぱい','パイ'],c:'#f19a94',c2:'#f9c6bd',dot:'#fff6f2',mark:'blossom',
+ ing:[['サンザシあん','サンザシ、白砂糖、冬瓜あん、大豆油、麦芽糖シロップ、マルチトールシロップ、小麦粉、カルボキシメチルセルロースナトリウム、水、クエン酸'],['小麦粉'],['ラード'],['水'],['粉糖'],['クリームチーズ'],['生クリーム'],['卵液'],['白ごま'],['ビートレッド（色素）']],
+ alg:['小麦','乳','卵','大豆','ごま'],note:'「桃花」はお菓子の形を表す名前で、桃の花そのものは入っていません。',kcal:null}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let uid=0;
+const P={
+ taro:['#fffaf0','#f0e3c2','#cdb88a'],jasmine:['#ffffff','#efeedd','#c9c9a8'],
+ longjing:['#c4dc8e','#8fb35a','#557a2a'],osmanthus:['#fff1a6','#f2c94a','#c8961c'],
+ strawberry:['#fde8ec','#f2b2bd','#d47d8e'],peach:['#fde2e6','#f1a7b3','#c9727f']};
+const rnd=(n,seed)=>{let x=seed;return Array.from({length:n},()=>{x=(x*9301+49297)%233280;return x/233280})};
+const petalPath='M100 100C76 82 70 52 86 38L100 50L114 38C130 52 124 82 100 100Z';
+const tops={
+ taro:()=>{const r=rnd(90,7);let o='';for(let i=0;i<45;i++){const a=r[i*2]*6.283,d=Math.sqrt(r[i*2+1])*60;o+=`<circle cx="${(100+Math.cos(a)*d).toFixed(1)}" cy="${(100+Math.sin(a)*d).toFixed(1)}" r="${(1+r[i]*2).toFixed(1)}" fill="${i%3?'#fffdf6':'#d8c391'}" opacity=".8"/>`}return o},
+ jasmine:()=>`<g transform="translate(100 92) scale(2.2)"><path d="M0 4c-8-2-10-12-3-16 1 6 2 10 3 16z M0 4c8-2 10-12 3-16-1 6-2 10-3 16z" fill="#f7f3d8" stroke="#c9c39a" stroke-width="1"/><path d="M0 4c-3-8-1-16 0-18 1 2 3 10 0 18z" fill="#fffbe8" stroke="#c9c39a" stroke-width="1"/><path d="M0 4v10" stroke="#8aa25a" stroke-width="2.4" stroke-linecap="round"/><path d="M-6 12c3-3 9-3 12 0" fill="none" stroke="#9db36a" stroke-width="2" stroke-linecap="round"/></g><path d="M74 128c10 6 42 6 52 0" fill="none" stroke="#d7d5b8" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
+ longjing:()=>`<g fill="#2e3b22"><path d="M100 108C92 92 70 84 54 90 66 96 82 104 100 108Z"/><path d="M100 108C108 92 130 84 146 90 134 96 118 104 100 108Z"/><path d="M100 110C96 92 98 74 104 62 106 78 104 94 100 110Z"/><path d="M99 108l-3 22" stroke="#2e3b22" stroke-width="3" stroke-linecap="round"/></g>`,
+ osmanthus:()=>{const r=rnd(40,3);let o='';for(let i=0;i<20;i++)o+=`<circle cx="${(50+r[i]*100).toFixed(1)}" cy="${(50+r[i+20]*100).toFixed(1)}" r="${(4+r[i]*6).toFixed(1)}" fill="#fff3b0" opacity=".45"/>`;
+  return o+`<g transform="translate(100 98)">${[0,90,180,270].map(a=>`<ellipse cx="0" cy="-9" rx="6" ry="9" fill="#ffe680" stroke="#e0b02e" stroke-width="1.2" transform="rotate(${a+45})"/>`).join('')}<circle r="4" fill="#9fbf4a"/></g><path d="M112 108c6 4 10 10 10 16" fill="none" stroke="#9fbf4a" stroke-width="2.4" stroke-linecap="round"/>`},
+ strawberry:()=>{let d='M100 100';for(let t=0;t<=6.283*3.3;t+=.15){const r=3+t*3.2;d+=`L${(100+Math.cos(t)*r).toFixed(1)} ${(100+Math.sin(t)*r).toFixed(1)}`}
+  return `<path d="${d}" fill="none" stroke="#d9667b" stroke-width="7" stroke-linecap="round" opacity=".85"/><path d="${d}" fill="none" stroke="#fde4e8" stroke-width="2" stroke-linecap="round" opacity=".7" transform="translate(-2 -2)"/>`}
+};
+const cake=(s)=>{
+ const id='g'+(uid++),[l,m,e]=P[s.id];
+ const grad=`<defs><radialGradient id="${id}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${m}"/><stop offset="1" stop-color="${e}"/></radialGradient></defs>`;
+ if(s.id==='peach'){
+  const pet=[0,72,144,216,288].map(a=>`<g transform="rotate(${a} 100 100)"><path d="${petalPath}" transform="translate(-60 -60) scale(1.6)" fill="url(#${id})" stroke="${e}" stroke-width="1.2"/>${[-8,0,8].map(x=>`<path d="M${100+x*.6} 82L${100+x} 52" stroke="#a9505e" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="${100+x*1.1}" cy="46" r="1.8" fill="#a9505e" opacity=".6"/>`).join('')}</g>`).join('');
+  return `<svg viewBox="0 0 200 210" role="img" aria-label="${esc(s.name)}のイメージ">${grad}<ellipse cx="100" cy="186" rx="64" ry="9" fill="#000" opacity=".12"/><g transform="translate(0 6)">${pet}<circle cx="100" cy="100" r="9" fill="#f5a623"/><circle cx="97" cy="97" r="3" fill="#ffd27a"/></g></svg>`}
+ return `<svg viewBox="0 0 200 210" role="img" aria-label="${esc(s.name)}のイメージ">${grad}<ellipse cx="100" cy="186" rx="66" ry="9" fill="#000" opacity=".12"/><circle cx="100" cy="104" r="76" fill="${e}"/><circle cx="100" cy="100" r="76" fill="url(#${id})"/>${tops[s.id]()}<ellipse cx="70" cy="62" rx="20" ry="9" fill="#fff" opacity=".28" transform="rotate(-32 70 62)"/></svg>`;
+};
+const title=s=>s.ja?`「${esc(s.ja)}」${esc(s.name)}`:esc(s.name);
+const app=document.getElementById('app');
+function cover(){
+ document.body.dataset.s='';
+ document.title='悠然楽 お菓子ギフト';
+ app.innerHTML=`<div class="wrap pop"><header class="cover"><p class="kicker">中国・杭州より　悠然楽（ゆうぜんらく）お菓子の詰め合わせ</p><h1>6種のお菓子のご案内</h1><p>杭州の銘茶や花を使った中華風の焼き菓子です。気になるお菓子をタップすると、原材料とアレルギー情報が見られます。</p><p class="best">賞味期限：2026年12月10日まで</p></header>
+ <nav class="grid">${S.map(s=>`<a class="card" style="--k:${s.c}" href="#${s.id}">${cake(s)}<span><b>${title(s)}</b><small>${esc(s.tags[0])}・${esc(s.tags.slice(1,3).join('・'))}</small></span></a>`).join('')}</nav>
+ <footer>内容量 合計230g　／　製造：知味観食品有限公司（中国・浙江省）　／　表示は中国語パッケージの原材料表示を日本語に訳したものです。</footer></div>`;
+}
+function detail(i){
+ const s=S[i];document.body.dataset.s=s.id;document.title=s.name;
+ const prev=S[(i+5)%6],next=S[(i+1)%6];
+ app.innerHTML=`<section class="hero"><div class="wrap pop"><div class="pic">${cake(s)}</div><div>
+ <a class="back" href="#top">← 6種の一覧へ</a><p class="cn">${esc(s.cn)}</p>
+ <h2>${s.ja?`<ruby>「${esc(s.ja)}」<rt>${esc(s.jaR)}</rt></ruby><br>`:''}${esc(s.name)}</h2>
+ <p class="lead">${esc(s.lead)}</p><ul class="tags">${s.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="best">賞味期限：2026年12月10日まで</p></div></div></section>
+ <div class="wrap">
+ <section class="sec"><h3>アレルギー情報</h3><div class="box"><ul class="alg">${s.alg.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><p class="note">この製造ラインでは、ナッツ類・落花生を含む製品も製造しています。</p>${s.note?`<p class="note">※${esc(s.note)}</p>`:''}</div></section>
+ <section class="sec"><h3>原材料</h3><div class="box"><ul class="ing">${s.ing.map(([n,sub])=>`<li>${esc(n)}${sub?`<span class="sub">（${esc(sub)}）</span>`:''}</li>`).join('')}</ul></div><p class="note">原材料は使用量の多い順です。${s.kcal?`エネルギー：100gあたり約${s.kcal}kcal。`:''}</p></section>
+ <nav class="nav"><a href="#${prev.id}">← ${esc(prev.name)}</a><a href="#${next.id}">${esc(next.name)} →</a></nav>
+ <footer>中国語パッケージの表示を日本語に訳したものです。保存：直射日光・高温多湿を避けて保存。袋を開けてそのままお召し上がりください。脱酸素剤は食べられません。</footer></div>`;
+}
+function route(){const h=location.hash.slice(1);const i=S.findIndex(s=>s.id===h);i<0?cover():detail(i);window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
